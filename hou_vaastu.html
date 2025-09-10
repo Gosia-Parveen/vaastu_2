@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Home_page</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+        <style>
+
+            body {
+            background-color: #edbbbe;
+            padding-top: 70px; /* Leave space for navbar */
+            margin: 0;
+            }
+            
+            .navbar-brand {
+                font-family: 'Brush Script MT', cursive;
+            }
+
+            #sidebar {
+                position: fixed;
+                top: 60px; /* Below the navbar */
+                left: 0;
+                width: 250px;
+                height: calc(100% - 60px);
+                background-color: #b7213f;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 1040;
+                overflow-y: auto;
+            }
+
+            #sidebar.show {
+                transform: translateX(0);
+            }
+
+            .content-wrapper {
+                transition: margin-left 0.3s ease-in-out;
+            }
+
+            .content-wrapper.shifted {
+                margin-left: 250px;
+            }
+
+            .text{
+                font-size: 20px;
+                color: black;
+                text-align: left;
+            }
+
+            .text h1 {
+                font-size: 35px;
+                color: #420a10;
+                text-align: left;
+            }
+
+            .text p{
+                font-size: 18px;
+                color: #ae2dae;
+                text-align: left;
+            }
+            .text li{
+                font-size: 18px;
+                color: #ae2dae;
+                text-align: left;
+            }
+
+            .image-box {
+                display: block;
+                margin: 0 auto;       /* centers horizontally */
+                max-width: 450px;
+                height: 450px;
+                border: 2px solid #ccc;
+                border-radius: 10px;
+                background-image: url("house.jpg");
+                background-size: cover;
+                background-position: center;
+            }
+
+
+            /* Responsive Styles - House Vaastu */
+@media (max-width: 768px) {
+  .text h1 {
+    font-size: 24px;
+    text-align: center;
+  }
+  .text p, .text li {
+    font-size: 15px;
+    text-align: justify;
+  }
+  .image-box {
+    max-width: 100%;
+    height: 250px;
+  }
+}
+@media (max-width: 576px) {
+  .text h1 {
+    font-size: 20px;
+  }
+  .text p, .text li {
+    font-size: 14px;
+  }
+}
+
+        </style>
+    </head>
+    <body>
+
+        <!-- Navbar (Fixed and always visible) -->
+        <nav class="navbar fixed-top text-white" style="background-color: #db5f79;">
+          <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+              <a class="navbar-brand text-dark me-3" href="/">VAASTU</a>
+              <button class="navbar-toggler" type="button" id="toggleSidebar" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+              </button>
+            </div>
+         </nav>
+
+            <!-- Sidebar (Pushes content, appears below navbar) -->
+        <div id="sidebar" class="bg-#cf676e text-white">
+         <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Admin</h5>
+            <button type="button" class="btn-close btn-close-white" id="closeSidebar"></button>
+        </div>
+          <ul class="navbar-nav flex-column px-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+            <li class="nav-item"><a class="nav-link" href="define.html">WHAT'S VAASTU</a></li>
+            <li class="nav-item"><a class="nav-link" href="expert.html">EXPERTS</a></li>
+            <li class="nav-item"><a class="nav-link" href="hou_vaastu.html">HOUSE VAASTU</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+          </ul>
+        </div>
+
+        <!-- Main Content -->
+        <main class="container content-wrapper">
+            <div class="image-box" style="align-items: center;"></div>
+            <div class="text">
+                <h1><i><b>HOUSE VAASTU</b></i></h1>
+                <p>House Vaastu plays a vital role in shaping the energy and
+                    well-being of a home. Rooted in ancient Indian traditions, Vaastu Shastra emphasizes
+                    the balance between the five elements—earth, water, fire, air, and space—and their
+                    influence on human life. In a Vaastu-compliant house, the entrance is placed in the 
+                    most auspicious direction, usually east or north, to welcome prosperity and positive 
+                    energy. Rooms are arranged thoughtfully:</p> 
+                    <ul> 
+                        <li>kitchen in the southeast (fire element),</li> 
+                        <li>the master bedroom in the southwest (stability),</li>
+                        <li>the prayer or meditation room in the northeast (spiritual growth).</li>
+                    </ul> 
+                    <p>Even the positioning of furniture, water sources, 
+                    and windows is considered to ensure harmony and health. By following these principles, 
+                    House Vaastu not only enhances peace, relationships, and financial stability but also 
+                    connects modern homes with timeless cosmic energy, making the living space a true sanctuary.</p>
+            </div>        
+        </main>
+
+        <!-- Script -->
+        <script>
+            const sidebar = document.getElementById('sidebar');
+            const content = document.querySelector('.content-wrapper');
+            const toggleBtn = document.getElementById('toggleSidebar');
+            const closeBtn = document.getElementById('closeSidebar');
+        
+      //        Load sidebar state on page load
+            document.addEventListener("DOMContentLoaded", function () {
+              if (localStorage.getItem('sidebarOpen') === 'true') {
+            sidebar.classList.add('show');
+            content.classList.add('shifted');
+              }
+            });
+      
+            toggleBtn.addEventListener('click', () => {
+              const isOpen = sidebar.classList.toggle('show');
+              content.classList.toggle('shifted', isOpen);
+              localStorage.setItem('sidebarOpen', isOpen);
+            });
+      
+            closeBtn.addEventListener('click', () => {
+              sidebar.classList.remove('show');
+              content.classList.remove('shifted');
+              localStorage.setItem('sidebarOpen', false);
+            });
+        </script>
+
+
+  </body>
+</html>
